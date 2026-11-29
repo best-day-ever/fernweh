@@ -1,3 +1,15 @@
+## 29 November 2026 — desktop collaboration handoff
+
+The Client brings the existing desktop join, sign-out, and takeover dialogs
+forward while starting a connection. It waits for the negotiated display
+layout before showing the stream and focuses the first guest window for input.
+The collaboration policy and wire contract stay the same.
+
+The Apple Silicon candidate passed 49 Qt suites with 949 passing tests and
+two skips. Two occupied-desktop joins showed live video and delivered a mouse
+click and keypress to the shared desktop before disconnect. These were
+development-build checks. [Client PR](https://github.com/best-day-ever/fernweh-client/pull/23).
+
 ## 25 November 2026 — reconnect during display restore
 
 The Linux Host keeps recovery ownership after a fallback restores a physical
