@@ -93,11 +93,10 @@ def detailed_timing(mode: str) -> tuple[bytes, int, int]:
     v_sync_offset = v_sync_start - v_active
     v_sync_width = v_sync_end - v_sync_start
 
-    # These are virtual outputs, not physical panels. Mutter recognizes
-    # 160x90 mm as an aspect-ratio marker, avoids deriving a misleading DPI,
-    # and uses the EDID product identity in its display name.
-    h_size_mm = 160
-    v_size_mm = 90
+    # The boot EDID's preferred mode is 1920x1080. Advertise a 24-inch
+    # 16:9 panel for clients that read the raw connector or EDID size.
+    h_size_mm = 531
+    v_size_mm = 299
     descriptor = bytearray(18)
     descriptor[0:2] = round(clock_mhz * 100).to_bytes(2, "little")
     descriptor[2] = h_active & 0xFF

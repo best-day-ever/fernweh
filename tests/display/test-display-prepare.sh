@@ -24,9 +24,9 @@ for index in 1 2 3 4; do
   display_name=$(printf 'Display %d\n   ' "$index" | od -An -tx1 | tr -d '[:space:]')
   [[ $(od -An -j 113 -N 13 -tx1 "${edid_dir}/virtual-${index}.edid" | tr -d '[:space:]') == "$display_name" ]]
 done
-# The first two EDIDs keep the qualified pool byte for byte.
-[[ $(sha256sum "${edid_dir}/virtual-1.edid" | cut -d' ' -f1) == 693b82c65a705489af536e3877463fa599c85333b0e7a669ce679a6f526ca6f3 ]]
-[[ $(sha256sum "${edid_dir}/virtual-2.edid" | cut -d' ' -f1) == 38d0b24aa59ef722f6d90fb19a8f5fef9ebf2e3212f1b3055414097ac6d98167 ]]
+# The first two EDIDs keep the qualified timings and advertise a 24-inch panel.
+[[ $(sha256sum "${edid_dir}/virtual-1.edid" | cut -d' ' -f1) == 5596f9bb9816c324161787dcce88e47e9e2280e1fe55265da591869d4b5487aa ]]
+[[ $(sha256sum "${edid_dir}/virtual-2.edid" | cut -d' ' -f1) == b5f1c3c9e204733664b87d2a4ade76b212670542e4e470df7ce4ad18215165c7 ]]
 [[ ! -e ${edid_dir}/virtual-1-1920x1080.edid ]]
 displayid_headers=$(for block_offset in 128 256; do
   od -An -j "$block_offset" -N 8 -tx1 "${edid_dir}/virtual-1.edid" | tr -d '[:space:]'

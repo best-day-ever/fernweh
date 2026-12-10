@@ -168,6 +168,18 @@
       }
     }
   },
+  "virtual_diagonals": [
+    {"request": "2:3840x2160+0+0:virtual@156,1920x1080+3840+0:auto", "diagonals": [156, 0]},
+    {"request": "2:3440x1440+0+0:auto@340", "diagonals": [340]},
+    {"request": "2:3840x2160+0+0:auto@70", "diagonals": [70]},
+    {"request": "2:3840x2160+0+0:auto@1000", "diagonals": [1000]},
+    {"request": "2:3840x2160+0+0:auto@069", "error": "malformed"},
+    {"request": "2:3840x2160+0+0:auto@0156", "error": "not_canonical"},
+    {"request": "2:3840x2160+0+0:auto@1001", "error": "malformed"},
+    {"request": "2:3840x2160+0+0:auto@15.6", "error": "malformed"},
+    {"request": "2:3840x2160+0+0:physical@156", "error": "malformed"},
+    {"request": "1:3840x2160+0+0:virtual@156", "error": "malformed"}
+  ],
   "grammar": [
     {
       "request": "1:3840x2160+0+0:auto",
