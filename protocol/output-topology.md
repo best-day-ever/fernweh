@@ -497,11 +497,25 @@ preference  := "auto" | "physical" | "virtual"
 - Entry 0 is the primary output.
 - The whole string is at most 160 bytes.
 
+When `display_capabilities.virtual_monitor_size` is true, the client can send
+`2:` with `@N` after the preference on one or more entries. `N` is the diagonal
+in tenths of an inch, from 70 to 1000. An omitted suffix selects the automatic
+size. The suffix is valid for `auto` and `virtual`. The host applies it only
+to a virtual output. Without an override, clients send the version 1 request.
+
+The Linux Host publishes physical dimensions for leased virtual outputs in
+RandR 1.5 monitor objects. The defaults interpolate between 24 inches at a
+short edge up to 1080 pixels, 27 at 1440, 32 at 2160 and 43 at 4320.
+For wider aspect ratios, the corresponding 16:9 panel height stays constant.
+On release the host removes its monitor objects and restores the original
+layout. The pixel rectangles and capture size do not depend on these dimensions.
+
 The host parses the request, serialises it again, and rejects it unless the two
 strings are byte-identical. That canonical string is the only form carried
-anywhere: in the supervisor record, in the runtime state, in
-`layout.arrangement.request`, and in the test vectors. Requesting the canonical
-arrangement that is already live is a no-op binding, the same as a matching
+in the supervisor record and runtime state. Topology keeps the canonical
+geometry in `layout.arrangement.request` using version 1. It also publishes
+the exact version 2 request as `layout.arrangement.sized_request` when used.
+Requesting the canonical arrangement that is already live is a no-op binding, the same as a matching
 `plankHostLayout` today.
 
 Error codes, returned in `PlankDisplayArrangementError` with status 400:
