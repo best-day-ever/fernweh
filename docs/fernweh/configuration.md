@@ -19,6 +19,7 @@ platform build script); do not edit the generated header or an installed binary.
 | `FERNWEH_BROKER_PINS` | empty | Comma-separated 64-digit SPKI SHA-256 hex hashes; current and optional rotation key |
 | `FERNWEH_PASSKEY_RP_ID` | empty | Identity domain used by your KDC/passkeys; a plain DNS name |
 | `FERNWEH_UPDATES_ENABLED` | `0` | `1` opts into the pinned broker's platform update feed |
+| `FERNWEH_LAUNCHER_LOGO` | empty | Absolute path to a PNG for the launcher header, up to 4 MiB |
 | `FERNWEH_CONFIG_PYTHON` | `python3` on Unix, `python` on Windows | Python 3 executable path, without command arguments |
 
 The default (`FERNWEH_BROKER_ENABLED=0`) compiles a direct-only executable.
@@ -124,6 +125,14 @@ is a build dependency for the broker or Hosts. Broker/Host administrators can
 change runtime addresses without recompiling their services.
 
 ## Updates, branding and signing
+
+For either connection profile, select a transparent light mark on a navy
+background with `FERNWEH_LAUNCHER_LOGO` before running qmake. The build embeds
+the mark in the executable. Use only artwork cleared for that distribution.
+Keep the source asset outside the repository. Unset the variable and rerun
+qmake to restore the standard mark. The header uses the standard mark if Qt
+cannot decode the image. This option leaves the app icon, session icon and
+installer identity unchanged.
 
 Updates stay disabled unless explicitly enabled at build time. The feed and
 downloads use the configured pinned broker; paths are bounded by the current

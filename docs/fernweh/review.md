@@ -1,3 +1,40 @@
+## 17 December 2026 — Fernweh launcher design review
+
+The BDE launcher uses a navy background, pink primary actions and illustrated
+workstation states. The [optional launcher mark](configuration.md#updates-branding-and-signing)
+is a build input. This change includes no studio logo or font file.
+The standard mark remains available when the optional image is absent or unreadable.
+The launcher prefers an installed Replica family and uses a system fallback.
+
+The local preview exercised the sign-in form, password fallback, search, empty
+and stale lists, deferred updates and keyboard navigation with synthetic data.
+Both direct and broker profiles rendered with and without a launcher mark.
+The Mac build check reproduced a stale resource after a fast profile change.
+The generator now waits for the next timestamp tick on Apple make when
+overwriting changed inputs. Both default and branded builds passed repeated
+direct, broker, configured broker and direct-again checks in one output folder.
+No live authentication or distribution took place.
+
+## 16 December 2026 — Fernweh 1.2.59 preview
+
+The [draft release notes](../releases/1.2.59.md) cover the launcher, reconnect
+and input changes. The Client, common C library and Linux Host patches remain
+in separate local trees. The parent still references their published bases.
+Build from the reviewed component changes together before release.
+
+The preview uses the [bounded video queue](https://github.com/instinctual/plank-kymux/commit/e4542d4f0eef0f11fa98da9efccffff85514da91).
+Each video receiver can queue up to 4,096 datagrams or 4 MiB, whichever comes
+first. Other lanes keep their limits. The three dispatch tests passed. Six
+loopback runs at 150 Mbps recovered every simulated frame through 5% loss.
+A stalled reader can still fill the transport buffer before dispatch.
+
+Qt rendered the launcher with synthetic workstations. The Apple Silicon
+development build passed the macOS 15 target check. Its 49 Qt runs reported
+973 passes and two Linux-only skips. Direct and broker profiles passed,
+including rejection of invalid pins. Native Windows rendering,
+Rocky GPU capture, live input handoff and signed package checks remain open.
+This preview has no release tag or installer.
+
 ## 29 November 2026 — desktop collaboration handoff
 
 The Client brings the existing desktop join, sign-out, and takeover dialogs
