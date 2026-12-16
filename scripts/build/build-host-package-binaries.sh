@@ -847,14 +847,16 @@ if rg -n \
   echo "removed global bitrate, packet-size, or external-IP state remains" >&2
   exit 1
 fi
-for required_session_authority in \
-  'const int applied_kbps = requested_kbps;' \
-  'const std::int64_t bitrate = config.bitrate * 1000LL;'; do
-  rg -Fq "$required_session_authority" "$source_dir/src" || {
-    echo "session bitrate/packet-size authority is missing: ${required_session_authority}" >&2
-    exit 1
-  }
-done
+# Session setup and live requests supply the encoder target independently of
+# transport headroom. The native BitrateDelivery tests check the wire reply,
+# superseded requests and retries after a frame has been accepted.
+if ! rg -q '^\s*config\.monitor\.bitrate\s*=\s*\*exact_target;' "$source_dir/src/session_stream.cpp" ||
+   ! rg -q '^\s*config\.bitrate\s*=\s*pending_bitrate->kbps;' "$source_dir/src/video.cpp" ||
+   ! rg -q '^\s*bitrate_applied->raise\(\*pending_bitrate\);' "$source_dir/src/video.cpp" ||
+   ! rg -Fq 'const std::int64_t bitrate = config.bitrate * 1000LL;' "$source_dir/src/video.cpp"; then
+  echo "missing session bitrate target, encoder conversion or frame confirmation" >&2
+  exit 1
+fi
 echo "host_config_surface_cleanup_gate=pass"
 
 rg -Fxq '[x264-encoder]' "$repo_dir/packaging/host/linux/config/plank-host.conf" || {
