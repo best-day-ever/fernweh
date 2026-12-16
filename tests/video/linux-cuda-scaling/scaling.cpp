@@ -1,6 +1,7 @@
 // Exercise production resampling/conversion against an independent double
 // precision area oracle. No capture, encoder, service, or display mutation.
 #include "src/platform/linux/cuda.h"
+#include "src/platform/capture_image.h"
 #include <cuda_runtime_api.h>
 #include <algorithm>
 #include <array>
@@ -58,7 +59,12 @@ static void run(int iw, int ih, int ow, int oh, int pattern, bool benchmark) {
       }
     }
   }
-  auto texture = cuda::tex_t::make(ih, iw * 4);
+  platf::img_t image {};
+  image.width = iw;
+  image.height = ih;
+  image.pixel_pitch = 4;
+  image.row_pitch = iw * 4;
+  auto texture = cuda::tex_t::make(image);
   auto scaler = cuda::area_scaler_t::make(iw, ih, ow, oh);
   auto stream = cuda::make_stream();
   require(texture && scaler && stream, "allocation failed");
